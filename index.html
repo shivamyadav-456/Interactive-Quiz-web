@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuizNova — Interactive Quiz System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- ── LANDING SCREEN ── -->
+  <div id="screen-home" class="screen active">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <header class="home-header">
+      <div class="logo"><span class="logo-icon">⚡</span> QuizNova</div>
+    </header>
+
+    <main class="home-main">
+      <div class="badge-pill">🔥 100+ Questions Across 4 Categories</div>
+      <h1 class="hero-title">Test Your <br/><span class="highlight">Knowledge</span></h1>
+      <p class="hero-sub">Challenge yourself with timed quizzes, earn XP, climb the leaderboard, and unlock achievements.</p>
+
+      <div class="category-grid" id="categoryGrid"></div>
+
+      <div class="username-row">
+        <input type="text" id="usernameInput" placeholder="Enter your name to start..." maxlength="20"/>
+        <button class="btn-primary" id="startBtn">
+          Start Quiz <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat"><span id="statPlayed">0</span><small>Played</small></div>
+        <div class="stat"><span id="statBest">—</span><small>Best Score</small></div>
+        <div class="stat"><span id="statStreak">0</span><small>🔥 Streak</small></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ── COUNTDOWN SCREEN ── -->
+  <div id="screen-countdown" class="screen">
+    <div class="orb orb1"></div>
+    <div class="countdown-wrap">
+      <p class="countdown-label">Get Ready!</p>
+      <div id="countdownNum" class="countdown-num">3</div>
+      <p class="countdown-cat" id="countdownCat"></p>
+    </div>
+  </div>
+
+  <!-- ── QUIZ SCREEN ── -->
+  <div id="screen-quiz" class="screen">
+    <header class="quiz-header">
+      <div class="quiz-meta">
+        <span id="quizCatLabel" class="cat-chip"></span>
+        <span id="questionCounter" class="q-counter">Q 1 / 10</span>
+      </div>
+      <div class="timer-ring-wrap">
+        <svg class="timer-svg" viewBox="0 0 64 64">
+          <circle class="timer-bg" cx="32" cy="32" r="28"/>
+          <circle class="timer-arc" id="timerArc" cx="32" cy="32" r="28"/>
+        </svg>
+        <span id="timerText" class="timer-text">15</span>
+      </div>
+      <button class="btn-exit" id="exitBtn"><i class="fas fa-times"></i></button>
+    </header>
+
+    <div class="quiz-body">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+
+      <div class="score-live">
+        <i class="fas fa-star"></i> <span id="liveScore">0</span> pts
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="q-number" id="qNumBadge">01</div>
+        <p class="question-text" id="questionText">Loading question…</p>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="quiz-footer">
+        <button class="btn-next" id="nextBtn" disabled>
+          Next <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RESULT SCREEN ── -->
+  <div id="screen-result" class="screen">
+    <div class="orb orb2"></div>
+    <div class="result-wrap">
+      <div class="result-emoji" id="resultEmoji">🏆</div>
+      <h2 class="result-title" id="resultTitle">Excellent!</h2>
+      <p class="result-sub" id="resultSub">You scored</p>
+
+      <div class="score-circle">
+        <svg viewBox="0 0 120 120">
+          <circle class="sc-bg" cx="60" cy="60" r="52"/>
+          <circle class="sc-arc" id="scoreArc" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="score-inner">
+          <span id="scoreVal">0</span>
+          <small>/ <span id="scoreMax">0</span></small>
+        </div>
+      </div>
+
+      <div class="result-stats">
+        <div class="rs"><i class="fas fa-check-circle"></i><span id="rCorrect">0</span><small>Correct</small></div>
+        <div class="rs"><i class="fas fa-times-circle"></i><span id="rWrong">0</span><small>Wrong</small></div>
+        <div class="rs"><i class="fas fa-clock"></i><span id="rTime">0s</span><small>Avg Time</small></div>
+        <div class="rs"><i class="fas fa-bolt"></i><span id="rXP">0</span><small>XP Earned</small></div>
+      </div>
+
+      <div id="achievementBanner" class="achievement-banner hidden">
+        <i class="fas fa-trophy"></i> <span id="achievementText"></span>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-secondary" id="reviewBtn"><i class="fas fa-list"></i> Review</button>
+        <button class="btn-primary" id="retryBtn"><i class="fas fa-redo"></i> Play Again</button>
+      </div>
+
+      <button class="btn-home" id="homeBtn"><i class="fas fa-home"></i> Home</button>
+    </div>
+  </div>
+
+  <!-- ── REVIEW SCREEN ── -->
+  <div id="screen-review" class="screen">
+    <header class="review-header">
+      <button class="btn-back" id="backBtn"><i class="fas fa-arrow-left"></i></button>
+      <h2>Answer Review</h2>
+    </header>
+    <div class="review-list" id="reviewList"></div>
+  </div>
+
+  <!-- ── NOTIFICATION TOAST ── -->
+  <div id="toast" class="toast"></div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
